@@ -1,29 +1,26 @@
 version: 2
 updates:
-  # Python dependencies (pyproject.toml + uv.lock).
-  - package-ecosystem: "uv"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
     groups:
-      uv:
+      actions:
         patterns:
           - "*"
-  # Nix flake inputs (flake.lock).
-  - package-ecosystem: "nix"
-    directory: "/"
+  - package-ecosystem: nix
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
     groups:
       nix:
         patterns:
           - "*"
-  # SHA-pinned actions in .github/workflows.
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: uv
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
     groups:
-      actions:
+      uv:
         patterns:
           - "*"
